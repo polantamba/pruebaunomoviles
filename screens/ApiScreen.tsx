@@ -1,6 +1,6 @@
 import { FlatList, StyleSheet, Text, View, ActivityIndicator } from 'react-native'
 import React, { useEffect, useState } from 'react'
-import CardLibro from '../components/CardLibro' // Asegúrate de importar el componente nuevo
+import CardLibro from '../components/CardLibro' 
 
 export default function ApiScreen() {
 
