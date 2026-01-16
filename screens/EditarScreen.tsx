@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { View, Text, TextInput, Button, Alert, StyleSheet } from 'react-native';
+import { View, Text, TextInput, Button, StyleSheet } from 'react-native';
 import { supabase } from '../supabase/config';
 
 export default function EditarScreen() {
@@ -15,21 +15,17 @@ export default function EditarScreen() {
 
   const editar = async () => {
     if (!idBusqueda.trim()) {
-    alert("Error");
+      alert("Error id vacío");
       return;
     }
 
-    const { error } = await supabase
+    await supabase
       .from('equipos')
       .update({ monto: monto, categoria: cat })
       .eq('codigo', idBusqueda);
 
-    if (error) {
-      alert("Error");
-    } else {
-      alert("Éxito");
-      limpiar();
-    }
+    alert("Éxito");
+    limpiar();
   };
 
   const eliminar = async () => {
@@ -38,22 +34,18 @@ export default function EditarScreen() {
       return;
     }
 
-    const { error } = await supabase
+    await supabase
       .from('equipos')
       .delete()
       .eq('codigo', idBusqueda);
 
-    if (error) {
-    alert("Error");
-    } else {
     alert("Eliminado");
-      limpiar();
-    }
+    limpiar();
   };
 
   return (
     <View style={styles.container}>
-      <Text style={styles.title}>GESTIÓN </Text>
+      <Text style={styles.title}>GESTIÓN</Text>
 
       <Text style={styles.label}>ID del Equipo:</Text>
       <TextInput
@@ -89,26 +81,31 @@ export default function EditarScreen() {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, 
+  container: { 
+    flex: 1, 
     padding: 20, 
     backgroundColor: '#fff' 
   },
-  title: { fontSize: 22, 
+  title: { 
+    fontSize: 22, 
     textAlign: 'center', 
     marginBottom: 20, 
     fontWeight: 'bold' 
   },
-  label: { marginBottom: 5, 
+  label: { 
+    marginBottom: 5, 
     fontWeight: 'bold', 
     color: '#555' 
   },
-  input: { borderWidth: 1, 
+  input: { 
+    borderWidth: 1, 
     borderColor: '#ccc', 
     padding: 10, 
     marginBottom: 10, 
-    borderRadius: 5
+    borderRadius: 5 
   },
-  separator: { height: 1, 
+  separator: { 
+    height: 1, 
     backgroundColor: '#ddd', 
     marginVertical: 15 
   }
